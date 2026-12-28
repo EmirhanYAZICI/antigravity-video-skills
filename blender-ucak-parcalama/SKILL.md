@@ -16,3 +16,21 @@ komut sürümleri, proje klasörleri). "Var / yok / yerine ne kullanılacak" lis
 - FFmpeg yoksa: birleştirmeyi Blender video editöründe yap.
 - OpenMontage ve lemo-opuscar isteğe bağlıdır; yoksa atla.
 - Blender yoksa DUR ve söyle; Blender zorunlu.
+
+## Girdiler
+- Uçak modeli (`.glb`, `.blend`, `.fbx`). Hangi uçak olduğunu dosyadan veya kullanıcıdan öğren.
+- Varsa örnek video (ör. `ornek.mp4`) ve `referans` klasörü.
+
+Başlamadan bulduğun dosyaları yaz. Model yoksa DUR ve iste.
+Örnek video yoksa varsayılan: 9:16, 1080x1920, 30 fps, 15 saniye.
+
+## Kurallar
+- Örnek video varsa süre, oran, ritim, kamera, ışık ve arka plan için ana ölçü odur.
+- Orijinal modele dokunma. Her aşamayı ayrı `.blend` olarak kaydet.
+- Her aşamanın sonunda görsel göster, kısa rapor yaz, DUR ve onay bekle.
+- Temsili modellediğin veya yapamadığın şeyi açıkça söyle.
+
+## Kullanılacak diğer skiller (kuruluysa)
+reverse any video (örnek videoyu çözümleme), blender-scene-setup,
+blender-hardsurface-modeling, blender-pbr-materials, blender-animation,
+blender-camera-framing, blender-rendering, blender-video-editing.
