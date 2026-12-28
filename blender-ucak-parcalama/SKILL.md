@@ -34,3 +34,10 @@ Başlamadan bulduğun dosyaları yaz. Model yoksa DUR ve iste.
 reverse any video (örnek videoyu çözümleme), blender-scene-setup,
 blender-hardsurface-modeling, blender-pbr-materials, blender-animation,
 blender-camera-framing, blender-rendering, blender-video-editing.
+
+## Aşamalar
+1. **Analiz:** Örnek videoyu sahne sahne çözümle (video dosyasından kare çıkarıp bak).
+   Modelin ölçeğini (`dimensions` — bazı `.glb`'ler 10× büyük gelebilir, metrik ölçeğe
+   ve `Z = 0` pist tabanına oturt), eksen yönünü (ör. burun `+X`), hiyerarşisini,
+   ayrı ve tek mesh parçalarını listele. Örtüşen kapalı kapak vb. yedek parçaları
+   silmek yerine gizli `99_Yedek` koleksiyonuna arşivle. Sahne planı çıkar.
