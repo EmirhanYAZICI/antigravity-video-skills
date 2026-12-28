@@ -46,3 +46,15 @@ blender-camera-framing, blender-rendering, blender-video-editing.
    kapaklar, mühimmat. Gerçek birleşim çizgilerinden (`bisect_plane`) MECE sırayla
    ayır, açık kesit yüzeylerini düzlemsel kapak (`MAT_Bulkhead_Inner`) ile kapat ve
    `qa_check` ile çift yüzey (`z-fighting`) olmadığını doğrula.
+3. **İç parçalar ve motor:** Radar (AESA T/R modüllü), fırlatma koltuğu, çift MFD/HUD
+   gösterge paneli, yan kafes iskelet (`Side_Truss`), karın tepsisi, omurga kirişleri,
+   gövde yakıt tankları, hidrolik manifold, borular, kablolar.
+   - **Motor ayrımı:** Alt muhafaza -> merkez mil -> çok kademeli dönen fan ->
+     kompresör -> delikli yanma odası ve enjektörler -> ters dönüşlü türbin -> art
+     yakıcı -> nozul mekanizması -> yarı saydam üst muhafaza -> borular -> kablolama.
+     Motor sayısını ve tipini uçağa göre doğrula.
+   - **Kanat iskeleti:** Blok yerine ok açılı CNC hafifletme delikli sparlar,
+     konikleşen airfoil sinirler (`ribs`), kanat katlama mafsalı ve iki bölmeli esnek
+     kanat yakıt hücreleri kullan.
+   - Modelde olmayan parçaları temsili modelle, listele ve dış kabuk kapalıyken iç
+     parçaların taşmadığını (`closed_fit_proof`) render ile kanıtla.
