@@ -41,3 +41,8 @@ blender-camera-framing, blender-rendering, blender-video-editing.
    ve `Z = 0` pist tabanına oturt), eksen yönünü (ör. burun `+X`), hiyerarşisini,
    ayrı ve tek mesh parçalarını listele. Örtüşen kapalı kapak vb. yedek parçaları
    silmek yerine gizli `99_Yedek` koleksiyonuna arşivle. Sahne planı çıkar.
+2. **Dış parçalar:** Uçakta hangileri varsa: burun, radom, kanopi, paneller, kanatlar,
+   flaplar, kanatçıklar, kuyruk yüzeyleri, hava alıkları, iniş takımları, tekerlekler,
+   kapaklar, mühimmat. Gerçek birleşim çizgilerinden (`bisect_plane`) MECE sırayla
+   ayır, açık kesit yüzeylerini düzlemsel kapak (`MAT_Bulkhead_Inner`) ile kapat ve
+   `qa_check` ile çift yüzey (`z-fighting`) olmadığını doğrula.
