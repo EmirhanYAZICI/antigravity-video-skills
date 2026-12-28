@@ -35,3 +35,26 @@ Kullanıcı kurgu, metin veya ses verdiyse bunlar esastır ve aşağıdaki varsa
 - Ses kaydını kesme, hızlandırma veya yeniden üretme.
 - Kurgu verilmediyse metne göre sahne tablosu öner ve onay bekle.
 - Eksik veya modelde bulunmayan bir şey varsa başta bildir.
+
+## Araçlar (başlangıç kontrolüne göre)
+- **Blender:** 3D sahne, model, kamera ve render. Ana görüntü burada üretilir.
+- **Whisper / WhisperX:** Sesten kelime zaman damgaları; sahne ve altyazı zamanlaması.
+- **HyperFrames veya Remotion:** Başlık, etiket, altyazı ve 2D hareketli grafikler.
+  Bir videoda yalnız birini seç ve nedenini söyle.
+- **FFmpeg:** Katmanları, sesi ve müziği birleştirme; son mp4.
+- **OpenMontage:** Klasörü varsa kendi talimat dosyalarını oku ve araçlarını kullan.
+- **lemo-opuscar:** Kuruluysa görsel stil ve tema fikri için kullan. Kodla film yapar;
+  Blender sahnesinin yerine geçmez.
+Bulunamayan aracı bulunmuş gibi davranma, eksikliği ve yerine ne kullanacağını yaz.
+
+## Ortam temaları
+Konuya göre 2 tema öner, kullanıcı seçsin: koyu hangar, gün batımı pisti, gece üssü,
+kar, çöl, açık deniz, bulut üstü, teknik çizim (blueprint), beyaz stüdyo.
+blender-environment-kits ile kur; dış kaynaklı doku ve HDRI için kullanım hakkını kontrol et.
+
+## Kurallar
+- Teknik bilgi ve tarihleri güvenilir kaynaktan doğrula, kaynağı yaz.
+  Doğrulayamadığını metne koyma.
+- Örnek video varsa ritim, kamera ve renk dili için onu ölçü al.
+- Orijinal modele dokunma. Her aşamadan sonra göster, DUR ve onay bekle.
+- Nesne bütün kalır; kullanıcı istemedikçe parçalama yapma.
