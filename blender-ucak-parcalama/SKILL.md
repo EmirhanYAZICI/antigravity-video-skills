@@ -58,3 +58,14 @@ blender-camera-framing, blender-rendering, blender-video-editing.
      kanat yakıt hücreleri kullan.
    - Modelde olmayan parçaları temsili modelle, listele ve dış kabuk kapalıyken iç
      parçaların taşmadığını (`closed_fit_proof`) render ile kanıtla.
+4. **Malzeme:** PBR metal, boya, cam, lastik; panel çizgileri, perçinler, hafif aşınma.
+   - **Cycles OPTIX tuzağı:** GPU render'da canlı `ShaderNodeAmbientOcclusion` düğümü
+     kare başına dakikalık donmalara yol açabilir; dış gövdede fırınlanmış ORM kırmızı
+     kanalı (AO), iç metallerde `ShaderNodeNewGeometry.Pointiness` + `Noise`/`Voronoi`
+     perçin dokusu kullan.
+   - **Tek yüzey kanopi camı:** Tek kalınlıklı kanopi mesh'lerinde yüksek IOR (`1.52`)
+     görüntüyü bozar; ince cam kırılımı için `IOR ≈ 1.04`, yüksek geçirgenlik ve
+     altın/amber ITO tonu uygula.
+   - **Sonsuz stüdyo sikloraması:** Zemin `View Z Depth` geçiş rengini `World` ufuk
+     rengiyle birebir eşitle; aksi halde ufukta koyu şerit oluşur.
+   - Önden, yandan, üstten ve yakından kontrol görseli al.
