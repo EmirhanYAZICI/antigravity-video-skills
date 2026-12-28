@@ -80,3 +80,17 @@ blender-camera-framing, blender-rendering, blender-video-editing.
      `bpy.context.view_layer.update()` çağırıp `matrix_parent_inverse` koru; kalkışta
      tekerlek dönüşünü `yol / yarıçap` ile eşitle. `9:16` dikey kadrajda tüm
      parçaların kenardan kesilmediğini (`camera_frame` / sınır kontrolü) doğrula.
+6. **Önizleme:** Düşük çözünürlüklü tam önizleme (`onizleme.mp4`) al, örnek videoyla
+   yan yana kare karşılaştırması yap (`karsilastirma_yan_yana.png`), odak uzaklığı,
+   zemin tonu, doluluk ve kalkış hızı farklarını yazıp düzelt.
+7. **Final:**
+   - **6× OPTIX Render Hızı:** Headless Cycles GPU render'da `prefs.compute_device_type = 'OPTIX'`,
+     `prefs.get_devices_for_type('OPTIX')` ve **mutlaka `scene.cycles.denoiser = 'OPTIX'`**
+     ayarla (varsayılan CPU OpenImageDenoise kare süresini ~1.4 sn'den ~8.5 sn'ye
+     çıkarır). Önce 3–5 kare `sec_per_image` ölç; stüdyoda `max_bounces=4`,
+     `diffuse=2`, `glossy=2` ve kesintiye dayanıklı `JPEG (quality=98)` sekansı kullan.
+   - **Ses efektleri ve master:** Kilitlenme/ayrılma anlarına senkron mekanik kilit,
+     pnömatik hava, motor devir yükselmesi ve kalkış art yakıcı seslerini
+     `lock_timestamps.json` ile üret; `tanh`/headroom uygulayıp FFmpeg ile `-16.0 LUFS`
+     / `True Peak <= -3.5 dBFS` (sıfır clipping) olarak `.mp4` içine birleştir ve
+     20 karelik QA temas tablosu + video oynatımı ile son kontrolü yap.
