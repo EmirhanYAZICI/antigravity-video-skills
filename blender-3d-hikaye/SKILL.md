@@ -16,3 +16,22 @@ komut sürümleri, proje klasörleri). "Var / yok / yerine ne kullanılacak" lis
 - FFmpeg yoksa: birleştirmeyi Blender video editöründe yap.
 - OpenMontage ve lemo-opuscar isteğe bağlıdır; yoksa atla.
 - Blender yoksa DUR ve söyle; Blender zorunlu.
+
+## Girdiler
+- Konu (hangi nesne, hangi olay veya merak sorusu)
+- Model dosyaları (`.glb`, `.blend`, `.fbx`), varsa örnek video ve `referans` klasörü
+- Model yoksa: kullanıcıya sor, hazır model mi verecek yoksa sen mi modelleyeceksin
+
+Konu belli değilse DUR ve sor. Varsayılan: 9:16, 1080x1920, 30 fps, 35-40 saniye.
+
+## Hazır malzeme modu (öncelikli)
+Kullanıcı kurgu, metin veya ses verdiyse bunlar esastır ve aşağıdaki varsayılanların
+(hikâye yapısı, süre, araştırma ve metin yazma) önüne geçer.
+- Klasördeki tüm dosyaları listele: model, kurgu, metin, ses, müzik, örnek video, görsel.
+- Metni ve kurguyu değiştirme. Bilgi hatası veya çelişki görürsen düzeltmeden önce sor.
+- Seslendirme varsa videonun süresi sesin süresidir. Sesi analiz edip cümle
+  zamanlarını çıkar; her sahne ve ekran yazısı ilgili cümleyle aynı anda başlasın.
+  Zamanları güvenilir çıkaramıyorsan DUR ve söyle, tahmin etme.
+- Ses kaydını kesme, hızlandırma veya yeniden üretme.
+- Kurgu verilmediyse metne göre sahne tablosu öner ve onay bekle.
+- Eksik veya modelde bulunmayan bir şey varsa başta bildir.
