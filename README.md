@@ -16,3 +16,5 @@ Her aracın kendi lisansı geçerlidir.
 
 ## Lisans
 MIT (yalnızca bu depodaki dosyalar).
+
+Sürüm: v1.0.0
