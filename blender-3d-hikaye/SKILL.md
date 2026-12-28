@@ -58,3 +58,21 @@ blender-environment-kits ile kur; dış kaynaklı doku ve HDRI için kullanım h
 - Örnek video varsa ritim, kamera ve renk dili için onu ölçü al.
 - Orijinal modele dokunma. Her aşamadan sonra göster, DUR ve onay bekle.
 - Nesne bütün kalır; kullanıcı istemedikçe parçalama yapma.
+
+## Hikâye yapısı
+1. **Kanca (0-3 sn):** Cevabı saklayan bir soru veya beklenmedik bir yakın çekim.
+2. **Merak (3-12 sn):** Detaylar parça parça gösterilir, nesnenin tamamı henüz görünmez.
+3. **Açılım (12-30 sn):** Bilgi adım adım verilir, her cümleye bir görsel karşılık gelir.
+4. **Final (son 5-8 sn):** Cevap ve nesnenin tamamının en güçlü görüntüsü.
+
+## Kamera dili
+Aynı açıyı üst üste kullanma. Her çekim 2-4 saniye. Seçenekler:
+- Makro yakın çekim (perçin, palet, anten, panel çizgisi)
+- Alçak açıdan yukarı bakış (heybet)
+- Tepeden düz bakış (siluet)
+- Yavaş yörünge dönüşü
+- Nesne boyunca kayan çekim
+- Parçaların arasından geçiş (hava alığı, palet, anten altı)
+- İçeriden veya operatör gözünden bakış
+- Karanlıktan ışıkla beliren siluet
+Her çekimin bir amacı olsun; hızlı ve yavaş çekimleri dönüşümlü kullan.
