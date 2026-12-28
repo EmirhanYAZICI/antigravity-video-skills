@@ -76,3 +76,16 @@ Aynı açıyı üst üste kullanma. Her çekim 2-4 saniye. Seçenekler:
 - İçeriden veya operatör gözünden bakış
 - Karanlıktan ışıkla beliren siluet
 Her çekimin bir amacı olsun; hızlı ve yavaş çekimleri dönüşümlü kullan.
+
+## Doku ve ışık
+- PBR boya ve metal: pürüzlülük farkları, panel çizgileri, perçin, kir, ısı izi.
+- Ana ışık, kenar ışığı ve hafif hacimsel sis. Alan derinliğini yakın çekimde kullan.
+- Sahneyi konuya göre seç: hangar, pist, arazi, deniz, gece üssü, koyu stüdyo.
+  Bir videoda tek renk paleti koru.
+
+## Aşamalar
+1. Araştırma ve seslendirme metni (süreye sığacak uzunlukta, sade Türkçe).
+2. Sahne tablosu: saniye, çekim açısı, kamera hareketi, ekran yazısı, ses.
+3. Sahne, malzeme ve ışık; 3 örnek kare.
+4. Kamera animasyonu ve düşük çözünürlüklü önizleme.
+5. Final render, altyazı, müzik ve ses efektleri (kullanım hakkı olan), mp4.
