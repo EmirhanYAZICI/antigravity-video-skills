@@ -69,3 +69,14 @@ blender-camera-framing, blender-rendering, blender-video-editing.
    - **Sonsuz stüdyo sikloraması:** Zemin `View Z Depth` geçiş rengini `World` ufuk
      rengiyle birebir eşitle; aksi halde ufukta koyu şerit oluşur.
    - Önden, yandan, üstten ve yakından kontrol görseli al.
+5. **Animasyon:**
+   - **Akış ve kamera:** İstenirse açılışta tam `360°` yörüngede dıştan içe yavaş
+     parçalanma, ardından tepe/üst görünüme (`üst görünüm`) tırmanıp örnek videonun
+     ana arka-üst açısına inerek içten dışa sıralı birleşme ve kalkış koşusu uygula.
+   - **Blender 5.3+ F-Curve API:** `action.fcurves` yerine
+     `bpy_extras.anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot)`
+     kullan.
+   - **Hiyerarşi ve senkron:** Kök boşluğa (`Takeoff_Root`) bağlamadan önce mutlaka
+     `bpy.context.view_layer.update()` çağırıp `matrix_parent_inverse` koru; kalkışta
+     tekerlek dönüşünü `yol / yarıçap` ile eşitle. `9:16` dikey kadrajda tüm
+     parçaların kenardan kesilmediğini (`camera_frame` / sınır kontrolü) doğrula.
