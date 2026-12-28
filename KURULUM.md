@@ -1,0 +1,2 @@
+# Kurulum
+Kurulum notları hazırlanıyor.
