@@ -89,3 +89,27 @@ Her çekimin bir amacı olsun; hızlı ve yavaş çekimleri dönüşümlü kulla
 3. Sahne, malzeme ve ışık; 3 örnek kare.
 4. Kamera animasyonu ve düşük çözünürlüklü önizleme.
 5. Final render, altyazı, müzik ve ses efektleri (kullanım hakkı olan), mp4.
+
+## Üretim ve Blender 5.3+ teknik notları
+- **GPU OPTIX hızı (6× fark):** Cycles GPU render'ında
+  `prefs.compute_device_type = 'OPTIX'`, `prefs.get_devices_for_type('OPTIX')` ve
+  **mutlaka `scene.cycles.denoiser = 'OPTIX'`** ayarla; aksi halde CPU denoiser
+  her kareyi birkaç kat yavaşlatır. Tam animasyondan önce 3–5 kare `sec_per_image`
+  ölç ve kare sekansı (`JPEG/PNG`) ile kesintiye dayanıklı render al.
+- **Shader ve cam tuzakları:** Cycles GPU'da canlı `ShaderNodeAmbientOcclusion`
+  düğümü uzun donmalara yol açabilir; yerine fırınlanmış AO kanalı veya
+  `NewGeometry.Pointiness` + `Noise`/`Voronoi` kullan. Tek yüzey camlarda yüksek
+  IOR yerine `IOR ≈ 1.04–1.08` kullan. Sonsuz stüdyo sikloramasında zeminin uzaklık
+  solma rengini `World` ufuk rengiyle birebir eşitle.
+- **Blender 5.3+ animasyon API:** F-curve yumuşatma için `action.fcurves` yerine
+  `bpy_extras.anim_utils.action_get_channelbag_for_slot` kullan. Ebeveyn bağlama
+  öncesi `bpy.context.view_layer.update()` çağır. `9:16` dikey kadrajda tüm görünür
+  parçaların ekran içinde kaldığını `camera_frame` / sınır kontrolü ile doğrula.
+- **Ses miksajı:** Ham ses efektlerine `tanh` / headroom uygula, FFmpeg ile `-16.0 LUFS`
+  / `True Peak <= -3.5 dBFS` (sıfır clipping) hedefle; final `.mp4` çıktısını
+  temas tablosu ve video/ses oynatımıyla doğrulamadan teslim etme.
+
+## Kullanılacak diğer skiller (kuruluysa)
+reverse any video, blender-scene-setup, blender-hardsurface-modeling,
+blender-pbr-materials, blender-environment-kits, blender-animation,
+blender-camera-framing, blender-rendering, blender-video-editing.
