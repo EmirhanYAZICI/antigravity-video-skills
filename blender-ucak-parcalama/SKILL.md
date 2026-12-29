@@ -85,9 +85,11 @@ blender-camera-framing, blender-rendering, blender-video-editing.
      (`TRACK_TO` gimbal flip'ini önlemek için eksende hafif ofset bırak). Burun
      (`+X`) dikey `9:16` kadrajın üstüne, kanatlar (`±Y`) sağ ve sola hizalı olsun.
      İniş takımı, gövde, kokpit ve kanat iskeleti eklendikçe **cisim büyüdükçe
-     kamerayı yukarıya doğru çıkarıp görüntüyü genişlet**; tüm iskelet tepeden
-     okunduktan sonra dış kabuklar kapanırken kamerayı güzel görünür **3/4 kahraman
-     açısına** akıcı biçimde indir.
+     kamerayı yukarıya doğru çıkarıp görüntüyü yalnızca kadraja sığacak kadar
+     (`~%75–%85` ekran doluluğu) genişlet**; orta/son aşamalarda kamerayı
+     gereksiz yere fazla uzaklaştırıp uçağı küçültme. Tüm iskelet tepeden
+     okunduktan sonra dış kabuklar kapanırken kamerayı yakın ve heybetli
+     **3/4 kahraman açısına** akıcı biçimde indir.
    - **Kontrollü giriş mesafesi (`displacement`) ve gerçek havalanış:** Parçaların
      giriş ötelemesini (`scatter_vector`) kameranın önüne çarpıp ekranı kapatmayacak
      ölçüde (`~0.85×–1.25×`) sınırla. Birleşme tamamlandığında uçağı yalnızca yerde
@@ -115,13 +117,15 @@ blender-camera-framing, blender-rendering, blender-video-editing.
      çıkarır). Önce 3–5 kare `sec_per_image` ölç; stüdyoda `max_bounces=4`,
      `diffuse=2`, `glossy=2` ve kesintiye dayanıklı `JPEG (quality=98)` sekansı kullan.
    - **Ses efektleri ve master:** Elektronik synth/tekno ritim veya melodik "bip"
-     tonları kullanma. Montaj ilerleme yüzdesine (`0% -> 100%`) bağlı olarak
-     parça türüne özel atonal mekanik sesler (dönen motor parçaları için
-     `turbine_blade_whir` + tork/cırcır `engine_torque_lock`, iniş takımı için
-     `hydraulic_actuator`, iskelet/panel için `mechanical_clack` + `air_slide_whoosh`)
-     üret; arka planda montaj ilerledikçe yükselen sürekli N1 kompresör/hava emiş
-     devir sesi, birleşim sonunda çift motor ateşleme (`ignition_boom`), teker
-     kesme anında duran pist tekerlek sesi ve art yakıcı kalkış kükremesi ekle.
-     `tanh`/headroom uygulayıp FFmpeg ile `-16.0 LUFS` / `True Peak <= -3.5 dBFS`
-     (sıfır clipping) olarak `.mp4` içine birleştir ve 20 karelik QA temas
-     tablosu + video oynatımı ile son kontrolü yap.
+     tonları kullanma. Montaj ilerleme yüzdesine (`0% -> 100%`) ve
+     `lock_timestamps.json` kilitlenme anlarına (`lock_sec`) birebir senkron
+     **yarış arabası pit-stop havalı vidalama / bijon tabancası**
+     (`pit_stop_wrench`: yüksek devirli pnömatik motor + 34–40 Hz darbeli çekiç
+     vuruşları + basınçlı hava tahliyesi, aynı penceredeki olaylar `~160 ms`
+     gruplanarak çamurlaşma önlenir) sesleri üret; arka planda montaj
+     ilerledikçe yükselen sürekli mekanik/N1 kompresör devir sesi, birleşim
+     sonunda çift motor ateşleme (`ignition_boom`), teker kesme anında duran pist
+     tekerlek sesi ve kalkış jet kükremesi ekle. `tanh`/headroom uygulayıp FFmpeg
+     ile `-16.0 LUFS` / `True Peak <= -3.5 dBFS` (sıfır clipping) olarak `.mp4`
+     içine birleştir ve 20 karelik QA temas tablosu + video oynatımı ile son
+     kontrolü yap.
