@@ -116,16 +116,13 @@ blender-camera-framing, blender-rendering, blender-video-editing.
      ayarla (varsayılan CPU OpenImageDenoise kare süresini ~1.4 sn'den ~8.5 sn'ye
      çıkarır). Önce 3–5 kare `sec_per_image` ölç; stüdyoda `max_bounces=4`,
      `diffuse=2`, `glossy=2` ve kesintiye dayanıklı `JPEG (quality=98)` sekansı kullan.
-   - **Ses efektleri ve master:** Elektronik synth/tekno ritim veya melodik "bip"
-     tonları kullanma. Montaj ilerleme yüzdesine (`0% -> 100%`) ve
-     `lock_timestamps.json` kilitlenme anlarına (`lock_sec`) birebir senkron
-     **yarış arabası pit-stop havalı vidalama / bijon tabancası**
-     (`pit_stop_wrench`: yüksek devirli pnömatik motor + 34–40 Hz darbeli çekiç
-     vuruşları + basınçlı hava tahliyesi, aynı penceredeki olaylar `~160 ms`
-     gruplanarak çamurlaşma önlenir) sesleri üret; arka planda montaj
-     ilerledikçe yükselen sürekli mekanik/N1 kompresör devir sesi, birleşim
-     sonunda çift motor ateşleme (`ignition_boom`), teker kesme anında duran pist
-     tekerlek sesi ve kalkış jet kükremesi ekle. `tanh`/headroom uygulayıp FFmpeg
-     ile `-16.0 LUFS` / `True Peak <= -3.5 dBFS` (sıfır clipping) olarak `.mp4`
-     içine birleştir ve 20 karelik QA temas tablosu + video oynatımı ile son
-     kontrolü yap.
+   - **Ses efektleri ve master:** Karmaşık uğultu ve melodik/alarm tarzı uzun
+     sinüs bipleri kullanma. Montaj boyunca temiz, uyumlu bir ritmik alt yapı
+     üstüne `lock_timestamps.json` kilitlenme anlarına (`lock_sec`, `>= 0.28 sn`
+     aralıklarla nefes alacak şekilde gruplanmış) senkron **kıvılcım çıtırtılı
+     kuru çelik kilit ("çink!")** sesleri (`10–14 ms` hızlı sönümlü in-harmonik
+     çelik modları + gerçek kıvılcım örneği) yerleştir; birleşim tamamlandığında
+     temiz bir **gerçek jet motoru kalkış sesi** (`jet_rumble`) bağla.
+     `tanh`/headroom uygulayıp FFmpeg ile `-16.0 LUFS` / `True Peak <= -3.5 dBFS`
+     (sıfır clipping) olarak `.mp4` içine birleştir ve 20 karelik QA temas
+     tablosu + video oynatımı ile son kontrolü yap.
