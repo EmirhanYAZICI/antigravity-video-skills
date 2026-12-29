@@ -70,9 +70,34 @@ blender-camera-framing, blender-rendering, blender-video-editing.
      rengiyle birebir eşitle; aksi halde ufukta koyu şerit oluşur.
    - Önden, yandan, üstten ve yakından kontrol görseli al.
 5. **Animasyon:**
-   - **Akış ve kamera:** İstenirse açılışta tam `360°` yörüngede dıştan içe yavaş
-     parçalanma, ardından tepe/üst görünüme (`üst görünüm`) tırmanıp örnek videonun
-     ana arka-üst açısına inerek içten dışa sıralı birleşme ve kalkış koşusu uygula.
+   - **Doğrudan birleşme ve motor başlangıcı (varsayılan):** Kullanıcı özellikle
+     parçalanma istemedikçe açılışta uçağı parçalama (`teardown`) yapma; kare 1'den
+     itibaren doğrudan boş sahnede **çift/tek motor çekirdeğinden (`ENG_*`)
+     başlayarak** (alt muhafaza -> mil -> fan -> kompresör -> yanma odası -> türbin
+     -> art yakıcı -> nozul mekanizması -> üst muhafaza -> borular -> kablaj)
+     ardından iniş takımı, omurga, kokpit/radar, kanat iskeleti ve dış gövde/kanopi/mühimmat
+     sırasıyla birleştir.
+   - **Yakın motor açılışı ve cisme göre yukarı genişleyen kamera:** İlk başta
+     motoru uzaktan küçük gösterme; kamerayı `ornek.mp4` açısı gibi yukarıdan/arka-üstten
+     **yakın çekim** (`~5–8 m`, `lens 36–38 mm`, sıkıştırılmış `0.65×–0.85×`
+     parça giriş mesafesi) başlat ki alt muhafaza, mil, fan, kompresör, yanma
+     odası, türbin, nozul, üst muhafaza, borular ve kablaj tane tane görünsün
+     (`TRACK_TO` gimbal flip'ini önlemek için eksende hafif ofset bırak). Burun
+     (`+X`) dikey `9:16` kadrajın üstüne, kanatlar (`±Y`) sağ ve sola hizalı olsun.
+     İniş takımı, gövde, kokpit ve kanat iskeleti eklendikçe **cisim büyüdükçe
+     kamerayı yukarıya doğru çıkarıp görüntüyü genişlet**; tüm iskelet tepeden
+     okunduktan sonra dış kabuklar kapanırken kamerayı güzel görünür **3/4 kahraman
+     açısına** akıcı biçimde indir.
+   - **Kontrollü giriş mesafesi (`displacement`) ve gerçek havalanış:** Parçaların
+     giriş ötelemesini (`scatter_vector`) kameranın önüne çarpıp ekranı kapatmayacak
+     ölçüde (`~0.85×–1.25×`) sınırla. Birleşme tamamlandığında uçağı yalnızca yerde
+     kaydırıp kadrajdan çıkarma: `Z=0` pist hızlanmasının ardından burun kaldırma
+     (`rotation`, `-Y` pitch), teker kesme ve temiz tırmanış (`Z` yükselmesi,
+     `bank=0°`) uygula. Kullanıcı özellikle istemedikçe kalkışta yapay alev
+     konisi veya parlak nozul emisyon efekti ekleme; nozulu doğal metalik bırak.
+     Kalkış boyunca kamerayı uçakla birlikte takip ettir (`lens=24–26 mm`),
+     burundan kuyruğa gölge ve pistten ayrılış `9:16` kadrajın içinde kalsın.
+     Sonsuz zemini (`Studio_Floor`) kalkış yönünde (`+X`) genişlet (`scale=25`).
    - **Blender 5.3+ F-Curve API:** `action.fcurves` yerine
      `bpy_extras.anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot)`
      kullan.
@@ -89,8 +114,14 @@ blender-camera-framing, blender-rendering, blender-video-editing.
      ayarla (varsayılan CPU OpenImageDenoise kare süresini ~1.4 sn'den ~8.5 sn'ye
      çıkarır). Önce 3–5 kare `sec_per_image` ölç; stüdyoda `max_bounces=4`,
      `diffuse=2`, `glossy=2` ve kesintiye dayanıklı `JPEG (quality=98)` sekansı kullan.
-   - **Ses efektleri ve master:** Kilitlenme/ayrılma anlarına senkron mekanik kilit,
-     pnömatik hava, motor devir yükselmesi ve kalkış art yakıcı seslerini
-     `lock_timestamps.json` ile üret; `tanh`/headroom uygulayıp FFmpeg ile `-16.0 LUFS`
-     / `True Peak <= -3.5 dBFS` (sıfır clipping) olarak `.mp4` içine birleştir ve
-     20 karelik QA temas tablosu + video oynatımı ile son kontrolü yap.
+   - **Ses efektleri ve master:** Elektronik synth/tekno ritim veya melodik "bip"
+     tonları kullanma. Montaj ilerleme yüzdesine (`0% -> 100%`) bağlı olarak
+     parça türüne özel atonal mekanik sesler (dönen motor parçaları için
+     `turbine_blade_whir` + tork/cırcır `engine_torque_lock`, iniş takımı için
+     `hydraulic_actuator`, iskelet/panel için `mechanical_clack` + `air_slide_whoosh`)
+     üret; arka planda montaj ilerledikçe yükselen sürekli N1 kompresör/hava emiş
+     devir sesi, birleşim sonunda çift motor ateşleme (`ignition_boom`), teker
+     kesme anında duran pist tekerlek sesi ve art yakıcı kalkış kükremesi ekle.
+     `tanh`/headroom uygulayıp FFmpeg ile `-16.0 LUFS` / `True Peak <= -3.5 dBFS`
+     (sıfır clipping) olarak `.mp4` içine birleştir ve 20 karelik QA temas
+     tablosu + video oynatımı ile son kontrolü yap.
